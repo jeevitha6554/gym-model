@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRONZONE | Premium Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+--orange:#ff591c;
+--gold:#ff9b38;
+--black:#080808;
+--grey:#a5a5a5;
+--white:#fff;
+--panel:#151515;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--black);
+color:white;
+font-family:Inter,sans-serif;
+overflow-x:hidden;
+}
+body:after{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:99;
+opacity:.07;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:86%;max-width:1450px;margin:auto}
+.orange{color:var(--orange)}
+.tag{
+font-size:11px;
+font-weight:900;
+letter-spacing:5px;
+color:var(--orange);
+}
+h1,h2,h3,.logo{font-family:Anton,sans-serif}
+nav{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:85px;
+z-index:20;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 7%;
+border-bottom:1px solid #ffffff20;
+background:#05050565;
+backdrop-filter:blur(15px);
+}
+.logo{font-size:35px;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:32px;align-items:center}
+.navlinks a{
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+transition:.3s;
+}
+.navlinks a:hover{color:var(--orange)}
+.nav-btn{
+background:var(--orange);
+padding:14px 23px;
+box-shadow:0 0 20px #ff591c55;
+}
+.hero{
+height:100vh;
+min-height:720px;
+position:relative;
+display:flex;
+align-items:center;
+overflow:hidden;
+}
+.hero-photo{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(90deg,#050505 2%,#050505e8 35%,#05050530 100%),
+linear-gradient(0deg,#080808 0%,transparent 45%),
+url("https://cdn.pixabay.com/photo/2013/03/09/14/38/gym-91849_1280.jpg");
+background-size:cover;
+background-position:center;
+transform:scale(1.12);
+}
+.hero-light{
+position:absolute;
+width:450px;
+height:450px;
+border-radius:50%;
+background:#ff591c20;
+filter:blur(100px);
+right:10%;
+top:20%;
+}
+.hero-content{
+position:relative;
+z-index:3;
+margin-left:8%;
+max-width:700px;
+}
+.hero h1{
+font-size:clamp(70px,10vw,140px);
+line-height:.9;
+margin:25px 0;
+text-shadow:0 8px 35px #000;
+}
+.hero h1 span{
+color:var(--orange);
+text-shadow:0 0 35px #ff591c55;
+}
+.hero p{
+color:#ccc;
+font-size:14px;
+line-height:1.9;
+max-width:430px;
+}
+.btn{
+display:inline-flex;
+align-items:center;
+gap:15px;
+background:var(--orange);
+padding:17px 28px;
+margin-top:30px;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+transition:.4s;
+box-shadow:0 0 25px #ff591c35;
+}
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 35px #ff591c95;
+background:#ff792f;
+}
+.stats{
+display:flex;
+gap:50px;
+margin-top:55px;
+}
+.stat strong{
+display:block;
+font:40px Anton;
+}
+.stat small{
+color:#aaa;
+font-size:10px;
+letter-spacing:2px;
+}
+.scroll-indicator{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+font-size:10px;
+letter-spacing:4px;
+color:#aaa;
+}
+.scroll-indicator:after{
+content:"";
+display:block;
+width:1px;
+height:45px;
+background:var(--orange);
+margin:15px auto 0;
+animation:scrollLine 1.4s infinite;
+}
+@keyframes scrollLine{
+0%{transform:scaleY(0);transform-origin:top}
+50%{transform:scaleY(1);transform-origin:top}
+100%{transform:scaleY(0);transform-origin:bottom}
+}
+.section{padding:120px 0}
+.heading{
+font-size:clamp(48px,8vw,90px);
+line-height:.95;
+margin:20px 0 30px;
+}
+.description{
+max-width:550px;
+color:#aaa;
+line-height:1.9;
+font-size:14px;
+}
+
+/* PINNED IMAGE STORY */
+.story{
+height:300vh;
+position:relative;
+}
+.story-stage{
+height:100vh;
+position:sticky;
+top:0;
+overflow:hidden;
+background:#111;
+}
+.story-image{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(90deg,#000c,#0002 60%,#0009),
+url("https://cdn.pixabay.com/photo/2013/03/09/14/38/gym-91849_1280.jpg");
+background-size:cover;
+background-position:center;
+}
+.story-image:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,#000d,transparent 65%);
+}
+.story-copy{
+position:absolute;
+z-index:3;
+left:9%;
+bottom:15%;
+}
+.story-copy h2{
+font-size:clamp(65px,10vw,125px);
+}
+.story-copy p{
+color:var(--orange);
+letter-spacing:5px;
+font-size:11px;
+font-weight:900;
+}
+.story-counter{
+position:absolute;
+right:9%;
+top:15%;
+font:55px Anton;
+color:var(--orange);
+}
+.story-bar{
+position:absolute;
+bottom:0;
+left:0;
+height:4px;
+width:0;
+background:var(--orange);
+z-index:5;
+}
+
+/* GLASS SHATTER */
+.glass-section{
+height:100vh;
+min-height:650px;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:center;
+}
+.glass-photo{
+position:absolute;
+inset:0;
+background:
+linear-gradient(90deg,#080808 5%,#080808dd 48%,#0004),
+url("https://cdn.pixabay.com/photo/2013/03/09/14/38/gym-91849_1280.jpg") center/cover;
+filter:brightness(.55);
+}
+.glass-content{
+position:relative;
+z-index:5;
+margin-left:9%;
+max-width:700px;
+}
+.glass-content h2{
+font-size:clamp(70px,10vw,130px);
+line-height:.9;
+margin:25px 0;
+}
+.glass-content p{
+color:#ccc;
+max-width:450px;
+line-height:1.9;
+font-size:14px;
+}
+.shatter{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+z-index:3;
+pointer-events:none;
+opacity:0;
+}
+.shatter polygon{
+fill:#ffffff09;
+stroke:#ffffff9c;
+stroke-width:1.4;
+}
+.shatter line{
+stroke:#ffffff8c;
+stroke-width:1.2;
+}
+
+/* EQUIPMENT */
+.equipment-section{background:#0d0d0d}
+.equipment-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+.eq-card{
+height:390px;
+position:relative;
+overflow:hidden;
+background:#222;
+border:1px solid #333;
+transition:.5s;
+}
+.eq-card:hover{
+border-color:var(--orange);
+transform:translateY(-10px);
+box-shadow:0 20px 50px #000;
+}
+.eq-photo{
+position:absolute;
+inset:0;
+background-image:url("https://cdn.pixabay.com/photo/2013/03/09/14/38/gym-91849_1280.jpg");
+background-size:cover;
+transition:1s;
+filter:brightness(.8);
+}
+.eq-card:nth-child(1) .eq-photo{background-position:20% 70%;transform:scale(1.25)}
+.eq-card:nth-child(2) .eq-photo{background-position:50% 50%;transform:scale(1.3)}
+.eq-card:nth-child(3) .eq-photo{background-position:80% 30%;transform:scale(1.4)}
+.eq-card:nth-child(4) .eq-photo{background-position:10% 30%;transform:scale(1.3)}
+.eq-card:nth-child(5) .eq-photo{background-position:60% 80%;transform:scale(1.3)}
+.eq-card:nth-child(6) .eq-photo{background-position:90% 60%;transform:scale(1.4)}
+.eq-card:hover .eq-photo{
+transform:scale(1.55);
+filter:brightness(1);
+}
+.eq-card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,#000 0%,transparent 75%);
+}
+.eq-title{
+position:absolute;
+z-index:2;
+bottom:25px;
+left:25px;
+font:32px Anton;
+}
+.eq-title span{color:var(--orange)}
+.eq-no{
+position:absolute;
+z-index:2;
+right:20px;
+top:20px;
+font:25px Anton;
+color:var(--orange);
+}
+
+/* FEATURE STRIP */
+.feature-strip{
+padding:55px 0;
+border-top:1px solid #333;
+border-bottom:1px solid #333;
+overflow:hidden;
+}
+.feature-track{
+display:flex;
+width:max-content;
+gap:70px;
+animation:marquee 22s linear infinite;
+}
+.feature-track span{
+font:35px Anton;
+color:#aaa;
+letter-spacing:2px;
+}
+.feature-track b{color:var(--orange)}
+@keyframes marquee{
+to{transform:translateX(-50%)}
+}
+
+/* PLANS */
+.plans{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.plan{
+padding:40px 30px;
+border:1px solid #353535;
+background:linear-gradient(145deg,#202020,#0b0b0b);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+.plan:hover{
+transform:translateY(-12px);
+border-color:var(--orange);
+box-shadow:0 20px 50px #000;
+}
+.plan.featured{
+border:1px solid var(--orange);
+box-shadow:0 0 30px #ff591c20;
+}
+.plan h3{font-size:35px}
+.price{
+font:60px Anton;
+color:var(--orange);
+margin:25px 0;
+}
+.plan p{
+color:#aaa;
+font-size:13px;
+line-height:2.5;
+}
+.plan a{
+display:block;
+text-align:center;
+background:#282828;
+padding:17px;
+margin-top:30px;
+font-size:11px;
+font-weight:900;
+transition:.3s;
+}
+.plan a:hover{background:var(--orange)}
+.popular{
+position:absolute;
+top:0;
+right:0;
+background:var(--orange);
+padding:9px 20px;
+font-size:9px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+/* CTA */
+.cta{
+padding:130px 8%;
+background:
+linear-gradient(90deg,#050505f0,#080808a8),
+url("https://cdn.pixabay.com/photo/2013/03/09/14/38/gym-91849_1280.jpg") center/cover fixed;
+}
+.cta h2{
+font-size:clamp(70px,11vw,135px);
+line-height:.9;
+margin:20px 0;
+}
+footer{
+padding:50px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+flex-wrap:wrap;
+background:#050505;
+border-top:1px solid #333;
+}
+footer p{
+color:#888;
+font-size:11px;
+letter-spacing:1px;
+}
+
+/* ANIMATED ORANGE LIGHTS */
+.light-line{
+position:absolute;
+width:2px;
+height:180px;
+background:linear-gradient(transparent,var(--orange),transparent);
+box-shadow:0 0 20px var(--orange);
+animation:lightMove 4s ease-in-out infinite;
+}
+@keyframes lightMove{
+0%,100%{opacity:.2;transform:translateY(-30px)}
+50%{opacity:1;transform:translateY(30px)}
+}
+@media(max-width:800px){
+nav{height:70px;padding:0 5%}
+.logo{font-size:27px}
+.navlinks{gap:12px}
+.navlinks a:not(.nav-btn){display:none}
+.hero{min-height:750px}
+.hero-content{margin:0 6%;margin-top:50px}
+.hero h1{font-size:75px}
+.hero-photo{background-position:65% center}
+.stats{gap:20px}
+.stat strong{font-size:30px}
+.container{width:88%}
+.section{padding:80px 0}
+.equipment-grid,.plans{grid-template-columns:1fr}
+.eq-card{height:320px}
+.story-copy{left:6%;bottom:12%}
+.story-counter{right:6%;font-size:35px}
+.glass-content{margin:0 6%}
+.cta{padding:90px 6%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">IRON<span>ZONE.</span></div>
+ <div class="navlinks">
+  <a href="#home">HOME</a>
+  <a href="#equipment">EQUIPMENT</a>
+  <a href="#plans">MEMBERSHIP</a>
+  <a href="#contact" class="nav-btn">JOIN NOW ↗</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="hero-photo"></div>
+ <div class="hero-light"></div>
+ <div class="light-line" style="right:12%;top:10%"></div>
+ <div class="hero-content">
+  <div class="tag">NO EXCUSES. ONLY RESULTS.</div>
+  <h1>BUILD YOUR<br><span>POWER.</span></h1>
+  <p>Push your limits. Build your strength. Enter a space designed for serious training and powerful results.</p>
+  <a href="#equipment" class="btn">EXPLORE EQUIPMENT ↗</a>
+  <div class="stats">
+   <div class="stat"><strong>50+</strong><small>EQUIPMENTS</small></div>
+   <div class="stat"><strong>24/7</strong><small>ACCESS</small></div>
+   <div class="stat"><strong>100%</strong><small>DEDICATION</small></div>
+  </div>
+ </div>
+ <div class="scroll-indicator">SCROLL DOWN</div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+ <div class="container">
+  <div class="tag">THE IRON EXPERIENCE</div>
+  <h2 class="heading">STRENGTH HAS<br>A <span class="orange">NEW LOOK.</span></h2>
+  <p class="description">Premium training equipment. Modern gym interiors. Powerful spaces designed to push your fitness journey further.</p>
+ </div>
+</section>
+
+<!-- SCROLL IMAGE -->
+<section class="story">
+ <div class="story-stage">
+  <div class="story-image"></div>
+  <div class="story-counter">01 / 03</div>
+  <div class="story-copy">
+   <p>BUILT FOR STRENGTH</p>
+   <h2>NO LIMITS<span class="orange">.</span></h2>
+  </div>
+  <div class="story-bar"></div>
+ </div>
+</section>
+
+<!-- GLASS BREAK -->
+<section class="glass-section">
+ <div class="glass-photo"></div>
+ <div class="glass-content">
+  <div class="tag">BREAK YOUR LIMITS</div>
+  <h2>SHATTER<br>THE <span class="orange">LIMITS.</span></h2>
+  <p>Every rep makes you stronger. Every challenge makes you better. Break through your boundaries.</p>
+  <a href="#plans" class="btn">START TRAINING ↗</a>
+ </div>
+ <svg class="shatter" viewBox="0 0 1400 800" preserveAspectRatio="none">
+  <g>
+   <polygon points="700,400 0,0 350,280"/>
+   <polygon points="700,400 350,280 540,0"/>
+   <polygon points="700,400 540,0 850,0"/>
+   <polygon points="700,400 850,0 1100,280"/>
+   <polygon points="700,400 1100,280 1400,0"/>
+   <polygon points="700,400 1400,0 1400,800"/>
+   <polygon points="700,400 1400,800 1000,570"/>
+   <polygon points="700,400 1000,570 700,800"/>
+   <polygon points="700,400 700,800 300,600"/>
+   <polygon points="700,400 300,600 0,800"/>
+   <polygon points="700,400 0,800 0,0"/>
+  </g>
+  <g>
+   <line x1="700" y1="400" x2="0" y2="0"/>
+   <line x1="700" y1="400" x2="350" y2="280"/>
+   <line x1="700" y1="400" x2="540" y2="0"/>
+   <line x1="700" y1="400" x2="850" y2="0"/>
+   <line x1="700" y1="400" x2="1100" y2="280"/>
+   <line x1="700" y1="400" x2="1400" y2="0"/>
+   <line x1="700" y1="400" x2="1400" y2="800"/>
+   <line x1="700" y1="400" x2="1000" y2="570"/>
+   <line x1="700" y1="400" x2="700" y2="800"/>
+   <line x1="700" y1="400" x2="300" y2="600"/>
+   <line x1="700" y1="400" x2="0" y2="800"/>
+  </g>
+ </svg>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="section equipment-section" id="equipment">
+ <div class="container">
+  <div class="tag">ENGINEERED FOR PERFORMANCE</div>
+  <h2 class="heading">THE IRON<br><span class="orange">COLLECTION.</span></h2>
+  <div class="equipment-grid">
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">01</div><div class="eq-title">DUMBBELL <span>ZONE.</span></div></div>
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">02</div><div class="eq-title">WEIGHT <span>ZONE.</span></div></div>
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">03</div><div class="eq-title">MACHINE <span>ZONE.</span></div></div>
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">04</div><div class="eq-title">CARDIO <span>ZONE.</span></div></div>
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">05</div><div class="eq-title">BARBELL <span>ZONE.</span></div></div>
+   <div class="eq-card"><div class="eq-photo"></div><div class="eq-no">06</div><div class="eq-title">POWER <span>ZONE.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- MOVING TEXT -->
+<section class="feature-strip">
+ <div class="feature-track">
+  <span>STRENGTH <b>✦</b></span>
+  <span>POWER <b>✦</b></span>
+  <span>DISCIPLINE <b>✦</b></span>
+  <span>PERFORMANCE <b>✦</b></span>
+  <span>STRENGTH <b>✦</b></span>
+  <span>POWER <b>✦</b></span>
+  <span>DISCIPLINE <b>✦</b></span>
+  <span>PERFORMANCE <b>✦</b></span>
+ </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="section" id="plans">
+ <div class="container">
+  <div class="tag">CHOOSE YOUR LEVEL</div>
+  <h2 class="heading">MEMBERSHIP<br><span class="orange">PLANS.</span></h2>
+  <div class="plans">
+   <div class="plan">
+    <h3>BASIC</h3>
+    <div class="price">₹999</div>
+    <p>1 Month Membership<br>Equipment Access<br>Locker Access</p>
+    <a href="#contact">SELECT PLAN ↗</a>
+   </div>
+   <div class="plan featured">
+    <div class="popular">MOST POPULAR</div>
+    <h3>PRO</h3>
+    <div class="price">₹2499</div>
+    <p>3 Months Membership<br>Full Equipment Access<br>Cardio Zone Access<br>Priority Access</p>
+    <a href="#contact">SELECT PLAN ↗</a>
+   </div>
+   <div class="plan">
+    <h3>ELITE</h3>
+    <div class="price">₹4999</div>
+    <p>6 Months Membership<br>All Facilities<br>Premium Access<br>Flexible Timings</p>
+    <a href="#contact">SELECT PLAN ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" id="contact">
+ <div class="tag">YOUR NEXT CHAPTER STARTS HERE</div>
+ <h2>ENTER THE<br><span class="orange">IRON ZONE.</span></h2>
+ <p class="description">Stop waiting. Start building. Your strength journey begins here.</p>
+ <a href="https://wa.me/919876543210" class="btn">JOIN THE GYM ↗</a>
+</section>
+
+<footer>
+ <div class="logo">IRON<span>ZONE.</span></div>
+ <p>STRENGTH IS NOT GIVEN. IT IS BUILT.</p>
+ <p>© 2026 IRONZONE</p>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+gsap.from(".hero-content > *",{
+ y:70,opacity:0,duration:1.2,stagger:.18,
+ ease:"power4.out"
+});
+
+// Hero background zoom
+gsap.to(".hero-photo",{
+ scale:1,
+ scrollTrigger:{
+  trigger:".hero",
+  start:"top top",
+  end:"bottom top",
+  scrub:1
+ }
+});
+
+// Hero light pulse
+gsap.to(".hero-light",{
+ scale:1.5,
+ opacity:.4,
+ duration:3,
+ repeat:-1,
+ yoyo:true
+});
+
+// Scroll pinned image
+const storyTimeline=gsap.timeline({
+ scrollTrigger:{
+  trigger:".story",
+  start:"top top",
+  end:"bottom bottom",
+  scrub:1,
+  pin:".story-stage"
+ }
+});
+
+storyTimeline
+.fromTo(".story-image",
+ {scale:.7,filter:"brightness(.45)"},
+ {scale:1.1,filter:"brightness(1)",ease:"none"}
+)
+.to(".story-copy",{y:-100,opacity:.5,ease:"none"},"<")
+.to(".story-counter",{color:"#fff",ease:"none"},"<")
+.to(".story-bar",{width:"100%",ease:"none"},"<")
+.to(".story-image",{scale:1.2,filter:"brightness(.6)",ease:"none"});
+
+// Glass effect
+gsap.to(".shatter",{
+ opacity:1,
+ scrollTrigger:{
+  trigger:".glass-section",
+  start:"top 75%",
+  end:"center center",
+  scrub:1
+ }
+});
+
+// Glass content animation
+gsap.from(".glass-content > *",{
+ y:80,opacity:0,stagger:.15,
+ scrollTrigger:{
+  trigger:".glass-section",
+  start:"top 70%"
+ }
+});
+
+// Equipment card reveal
+gsap.from(".eq-card",{
+ y:100,
+ opacity:0,
+ rotateX:8,
+ stagger:.12,
+ duration:1,
+ scrollTrigger:{
+  trigger:".equipment-grid",
+  start:"top 85%"
+ }
+});
+
+// Card parallax
+gsap.utils.toArray(".eq-photo").forEach((photo)=>{
+ gsap.to(photo,{
+  y:-25,
+  scrollTrigger:{
+   trigger:photo.parentElement,
+   start:"top bottom",
+   end:"bottom top",
+   scrub:1
+  }
+ });
+});
+
+// Section headings
+gsap.utils.toArray(".heading").forEach((heading)=>{
+ gsap.from(heading,{
+  y:65,
+  opacity:0,
+  duration:1,
+  ease:"power3.out",
+  scrollTrigger:{
+   trigger:heading,
+   start:"top 85%"
+  }
+ });
+});
+
+// Membership reveal
+gsap.from(".plan",{
+ y:90,
+ opacity:0,
+ stagger:.2,
+ scrollTrigger:{
+  trigger:".plans",
+  start:"top 85%"
+ }
+});
+
+// CTA zoom
+gsap.from(".cta h2",{
+ scale:.8,
+ opacity:0,
+ scrollTrigger:{
+  trigger:".cta",
+  start:"top 75%",
+  end:"center center",
+  scrub:1
+ }
+});
+
+// Refresh calculations after images load
+window.addEventListener("load",()=>{
+ ScrollTrigger.refresh();
+});
+</script>
+</body>
+</html>
